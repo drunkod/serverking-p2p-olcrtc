@@ -1,0 +1,13 @@
+mode: srv
+auth:
+  provider: jitsi
+room:
+  id: "https://YOUR-AUTHORIZED-JITSI-HOST/YOUR-PRIVATE-ROOM"
+crypto:
+  key_file: "/etc/olcrtc/key"
+net:
+  transport: datachannel
+  dns: "1.1.1.1:53"
+stats:
+  listen: "127.0.0.1:9464"
+debug: false

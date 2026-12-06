@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ $(id -u) == 0 ]] || { echo "Run on the dedicated VM as root"; exit 1; }
+rev=353c5eb0ea1f6f09e778c2a303ff13a3ad0998e3
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+git clone https://github.com/ghostlane-project/olcrtc.git "$work/src"
+cd "$work/src"
+git checkout --detach "$rev"
+CGO_ENABLED=0 go build -p 2 -trimpath -o "$work/olcrtc" ./cmd/olcrtc
+install -D -m755 "$work/olcrtc" /opt/olcrtc/bin/olcrtc
